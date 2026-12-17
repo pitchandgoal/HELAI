@@ -7,177 +7,101 @@
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
-      margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
+      margin: 0; font-family: system-ui, -apple-system, sans-serif;
       background: linear-gradient(160deg, #0b1020 0%, #141a35 55%, #091826 100%);
-      background-size: cover;
-      background-position: center;
-      color: #f1f5f9;
-      display: flex;
-      flex-direction: column;
-      height: 100dvh;
-      overflow: hidden;
+      background-size: cover; background-position: center;
+      color: #f1f5f9; display: flex; flex-direction: column;
+      height: 100dvh; overflow: hidden;
     }
-    #overlay {
-      position: fixed; inset: 0;
-      background: rgba(8, 12, 24, 0.58);
-      pointer-events: none; z-index: 0;
-    }
+    #overlay { position: fixed; inset: 0; background: rgba(8,12,24,0.58); pointer-events: none; z-index: 0; }
     header, #ad-box, #chat-box, #preview-bar, #input-area { position: relative; z-index: 1; }
-
     header {
-      padding: 10px 14px;
-      background: rgba(15, 23, 42, 0.85);
-      backdrop-filter: blur(12px);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      padding: 8px 10px; background: rgba(15,23,42,0.88); backdrop-filter: blur(12px);
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
       border-bottom: 1px solid rgba(255,255,255,0.1);
     }
-    .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 18px; }
+    .brand { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 16px; }
     .logo {
-      width: 32px; height: 32px; border-radius: 10px;
+      width: 28px; height: 28px; border-radius: 9px;
       background: linear-gradient(135deg, #38bdf8, #818cf8, #f472b6);
-      display: grid; place-items: center; font-size: 16px;
+      display: grid; place-items: center; font-size: 14px;
     }
-    .head-actions { display: flex; align-items: center; gap: 6px; }
+    .head-actions { display: flex; align-items: center; gap: 4px; }
     select, .action-btn {
-      background: rgba(255,255,255,0.1);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.2);
-      border-radius: 10px;
-      padding: 6px 10px;
-      font-size: 13px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
+      background: rgba(255,255,255,0.1); color: #fff;
+      border: 1px solid rgba(255,255,255,0.2); border-radius: 9px;
+      padding: 5px 7px; font-size: 12px; cursor: pointer;
     }
-
     #ad-box {
-      background: rgba(15, 23, 42, 0.9);
-      border-bottom: 1px solid rgba(255,255,255,0.1);
-      text-align: center;
-      min-height: 50px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
+      background: rgba(15,23,42,0.92); border-bottom: 1px solid rgba(255,255,255,0.1);
+      min-height: 54px; display: flex; align-items: center; justify-content: center;
+      overflow: hidden; padding: 2px 0;
     }
-
     #chat-box {
-      flex: 1; overflow-y: auto; padding: 16px;
-      display: flex; flex-direction: column; gap: 14px;
+      flex: 1; overflow-y: auto; padding: 12px;
+      display: flex; flex-direction: column; gap: 12px;
     }
     .msg {
-      max-width: 86%; padding: 12px 16px; border-radius: 18px;
-      line-height: 1.55; font-size: 15px; white-space: pre-wrap; word-wrap: break-word;
+      max-width: 88%; padding: 10px 14px; border-radius: 16px;
+      line-height: 1.55; font-size: 14.5px; white-space: pre-wrap; word-wrap: break-word;
       box-shadow: 0 4px 12px rgba(0,0,0,0.25);
     }
-    .msg a {
-      color: #60a5fa;
-      text-decoration: underline;
-      word-break: break-all;
-    }
-    .user {
-      align-self: flex-end;
-      background: linear-gradient(135deg, #2563eb, #4f46e5);
-      border-bottom-right-radius: 4px;
-      color: #fff;
-    }
+    .msg a { color: #60a5fa; text-decoration: underline; word-break: break-all; }
+    .user { align-self: flex-end; background: linear-gradient(135deg, #2563eb, #4f46e5); border-bottom-right-radius: 4px; }
     .user a { color: #e0f2fe; }
-    .ai {
-      align-self: flex-start;
-      background: rgba(30, 41, 59, 0.92);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-bottom-left-radius: 4px;
-    }
-    .msg img, .msg video {
-      max-width: 100%; border-radius: 10px; margin-bottom: 8px; display: block;
-    }
-    .msg audio { width: 230px; height: 40px; margin-top: 6px; }
-    .msg-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .ai { align-self: flex-start; background: rgba(30,41,59,0.92); border: 1px solid rgba(255,255,255,0.12); border-bottom-left-radius: 4px; }
+    .msg img, .msg video { max-width: 100%; border-radius: 10px; margin-bottom: 6px; display: block; }
+    .msg audio { width: 220px; height: 38px; margin-top: 4px; }
+    .msg-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
     .small-btn {
-      padding: 5px 12px; font-size: 13px;
-      border-radius: 8px; border: 1px solid rgba(255,255,255,0.25);
-      background: rgba(255,255,255,0.1); color: #fff; cursor: pointer;
-      text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; font-size: 12px; border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.1);
+      color: #fff; cursor: pointer; text-decoration: none;
     }
-
     #preview-bar {
-      display: none; padding: 8px 14px;
-      background: rgba(15, 23, 42, 0.9);
+      display: none; padding: 6px 12px; background: rgba(15,23,42,0.92);
       border-top: 1px solid rgba(255,255,255,0.1);
-      align-items: center; justify-content: space-between; font-size: 13px;
+      align-items: center; justify-content: space-between; font-size: 12.5px;
     }
-    #preview-bar img, #preview-bar video { height: 44px; border-radius: 8px; }
-
+    #preview-bar img, #preview-bar video { height: 40px; border-radius: 6px; }
     #input-area {
-      display: flex; flex-direction: column; gap: 8px; padding: 12px;
-      background: rgba(15, 23, 42, 0.95);
-      backdrop-filter: blur(14px);
+      display: flex; flex-direction: column; gap: 7px; padding: 9px 10px;
+      background: rgba(15,23,42,0.96); backdrop-filter: blur(12px);
       border-top: 1px solid rgba(255,255,255,0.12);
     }
-    #text-row {
-      display: flex; gap: 8px; align-items: center;
-    }
-    #user-input {
-      flex: 1; padding: 12px 14px; border-radius: 16px;
-      border: 1px solid rgba(255,255,255,0.2);
-      background: rgba(255,255,255,0.08); color: #fff;
-      font-size: 15px; outline: none;
-    }
-    .main-btn {
-      padding: 12px 18px; border-radius: 16px; border: none;
-      font-weight: bold; font-size: 14px; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      white-space: nowrap;
-    }
-    #send-btn { background: linear-gradient(135deg, #38bdf8, #6366f1); color: #fff; }
-
-    #tool-row {
-      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px;
-    }
+    #tool-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
     .tool-btn {
-      padding: 8px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.15);
-      background: rgba(255,255,255,0.08); color: #e2e8f0; font-size: 13px;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
-      white-space: nowrap; transition: background 0.2s;
+      padding: 7px 11px; border-radius: 11px; border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.09); color: #f1f5f9; font-size: 12.5px;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
     }
-    .tool-btn:hover { background: rgba(255,255,255,0.15); }
+    #img-tool { background: linear-gradient(135deg, rgba(236,72,153,0.35), rgba(139,92,246,0.35)); }
     .recording { background: #ef4444 !important; animation: pulse 1s infinite; }
     @keyframes pulse { 50% { opacity: 0.6; } }
-
-    .modal-bg {
-      display: none; position: fixed; inset: 0; z-index: 10;
-      background: rgba(0,0,0,0.7); align-items: flex-end; justify-content: center;
+    #text-row { display: flex; gap: 6px; align-items: center; }
+    #user-input {
+      flex: 1; min-width: 0; padding: 10px 12px; border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08);
+      color: #fff; font-size: 14.5px; outline: none;
     }
+    #send-btn {
+      padding: 10px 14px; border-radius: 14px; border: none;
+      background: linear-gradient(135deg, #38bdf8, #6366f1); color: #fff;
+      font-weight: bold; font-size: 13.5px; cursor: pointer; white-space: nowrap;
+    }
+    .modal-bg { display: none; position: fixed; inset: 0; z-index: 10; background: rgba(0,0,0,0.7); align-items: flex-end; justify-content: center; }
     .modal {
       width: 100%; max-width: 480px; background: #161e31;
-      border-top-left-radius: 24px; border-top-right-radius: 24px;
-      padding: 22px; border-top: 1px solid rgba(255,255,255,0.15);
-      display: flex; flex-direction: column; gap: 14px;
+      border-top-left-radius: 20px; border-top-right-radius: 20px;
+      padding: 18px; border-top: 1px solid rgba(255,255,255,0.15);
+      display: flex; flex-direction: column; gap: 12px;
     }
-    .modal h3 { margin: 0; font-size: 18px; display: flex; justify-content: space-between; align-items: center; }
-    .setting-row {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 14px;
-    }
-    .key-box {
-      width: 100%; padding: 11px 12px; border-radius: 12px;
-      border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08);
-      color: #fff; font-size: 14px; margin-top: 8px;
-    }
-    .save-btn {
-      margin-top: 8px; width: 100%; padding: 11px; border-radius: 12px; border: none;
-      background: linear-gradient(135deg, #38bdf8, #6366f1); color: #fff; font-weight: bold; cursor: pointer;
-    }
-    .acc-btn {
-      width: 100%; padding: 12px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.15);
-      background: rgba(255,255,255,0.08); color: #fff; font-size: 14px; cursor: pointer;
-    }
-    .note { font-size: 12px; color: #94a3b8; line-height: 1.5; }
+    .modal h3 { margin: 0; font-size: 16px; display: flex; justify-content: space-between; align-items: center; }
+    .setting-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 13.5px; }
+    .key-box { width: 100%; padding: 9px 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); color: #fff; font-size: 13px; margin-top: 6px; }
+    .save-btn { margin-top: 6px; width: 100%; padding: 10px; border-radius: 10px; border: none; background: linear-gradient(135deg, #38bdf8, #6366f1); color: #fff; font-weight: bold; cursor: pointer; }
+    .acc-btn { width: 100%; padding: 10px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.08); color: #fff; font-size: 13.5px; cursor: pointer; }
+    .note { font-size: 11.5px; color: #94a3b8; line-height: 1.45; }
   </style>
 </head>
 <body>
@@ -186,142 +110,117 @@
   <header>
     <div class="brand"><div class="logo">✨</div><span>HelAi</span></div>
     <div class="head-actions">
-      <button class="action-btn" onclick="newChat()">➕ අලුත් චැට්</button>
+      <button class="action-btn" onclick="newChat()">➕ නව</button>
       <select id="lang-select" onchange="changeLanguage()">
         <option value="si">සිංහල</option>
-        <option value="en">English</option>
+        <option value="en">EN</option>
         <option value="ta">தமிழ்</option>
       </select>
-      <button class="action-btn" onclick="openModal('account-modal')">👤 ගිණුම</button>
-      <button class="action-btn" onclick="openModal('settings-modal')">⚙️ සැකසුම්</button>
+      <button class="action-btn" onclick="openModal('account-modal')">👤</button>
+      <button class="action-btn" onclick="openModal('settings-modal')">⚙️</button>
     </div>
   </header>
 
-  <!-- දැන්වීම් සඳහා වෙන් කළ ස්ථානය -->
   <div id="ad-box">
-    <!-- Ad Network එකේ banner code එක මෙහි Paste කරන්න -->
+    <script>
+      atOptions = {
+        'key' : '64c9c133b30497a45103be61fc02049b',
+        'format' : 'iframe',
+        'height' : 50,
+        'width' : 320,
+        'params' : {}
+      };
+    </script>
+    <script data-cfasync="false" src="https://bicea.org/22/64c9c133b30497a45103be61fc02049b"></script>
   </div>
 
   <div id="chat-box">
     <div class="msg ai" id="welcome-msg">ආයුබෝවන්! මම HelAi ✨
 • ඕනෑම ප්‍රශ්නයක් හෝ ලින්ක් එකක් අහන්න
-• 🎨 ඔබලා AI පොටෝ හදන්න (උදා: "ලස්සන මුහුදු වෙරළක්")
+• 🎨 AI චිත්‍රයක් බොත්තමෙන් පොටෝ හදන්න
 • 📎 පොටෝ upload කරන්න හෝ 🎙️ Voice Note යවන්න!</div>
   </div>
 
   <div id="preview-bar">
-    <div>
-      <span id="preview-content"></span>
-      <span id="preview-name" style="margin-left: 8px;"></span>
-    </div>
-    <button class="small-btn" onclick="clearAttachment()">අවලංගු කරන්න</button>
+    <div style="display:flex;align-items:center;gap:8px;"><span id="preview-content"></span><span id="preview-name"></span></div>
+    <button class="small-btn" onclick="clearAttachment()">✖ අවලංගු</button>
   </div>
 
   <div id="input-area">
     <div id="tool-row">
       <input type="file" id="file-input" accept="image/*,video/*" hidden onchange="handleFile(event)">
-      <button class="tool-btn" onclick="document.getElementById('file-input').click()">
-        <span>📎</span> ඡායාරූපයක් එක් කරන්න
-      </button>
-      <button class="tool-btn" id="img-btn" onclick="generateImage()">
-        <span>🎨</span> AI චිත්‍රයක් අඳින්න
-      </button>
-      <button class="tool-btn" id="mic-btn" onclick="toggleVoiceNote()">
-        <span>🎙️</span> Voice Note
-      </button>
+      <button class="tool-btn" onclick="document.getElementById('file-input').click()">📎 ඡායාරූපයක්</button>
+      <button class="tool-btn" id="img-tool" onclick="generateImage()">🎨 AI චිත්‍රයක්</button>
+      <button class="tool-btn" id="mic-btn" onclick="toggleVoiceNote()">🎙️ Voice Note</button>
     </div>
     <div id="text-row">
       <input type="text" id="user-input" placeholder="HelAi ගෙන් අහන්න..." onkeydown="if(event.key==='Enter')sendMessage()" />
-      <button class="main-btn" id="send-btn" onclick="sendMessage()">
-        <span>යවන්න</span> ➔
-      </button>
+      <button id="send-btn" onclick="sendMessage()">යවන්න →</button>
     </div>
   </div>
 
-  <!-- Settings Modal -->
   <div class="modal-bg" id="settings-modal" onclick="if(event.target===this)closeModals()">
     <div class="modal">
-      <h3>⚙️ සැකසුම් <button class="action-btn" onclick="closeModals()">✕</button></h3>
+      <h3>⚙️ සැකසුම් <button class="action-btn" onclick="closeModals()">✖</button></h3>
       <div>
-        <div style="font-size:14px;">Gemini API Key (Google AI Studio)</div>
+        <div style="font-size:13px;">Gemini API Key (Google AI Studio)</div>
         <input type="password" id="api-key-input" class="key-box" placeholder="AQ... මෙතනට Paste කරන්න">
         <button class="save-btn" onclick="saveApiKey()">💾 API Key එක සුරකින්න</button>
       </div>
       <div class="setting-row">
-        <span>AI කටහඬ (Voice)</span>
-        <select id="voice-gender">
-          <option value="female">ගැහැණු (Female)</option>
-          <option value="male">පිරිමි (Male)</option>
-        </select>
+        <span>AI කටහඬ</span>
+        <select id="voice-gender"><option value="female">ගැහැණු (Female)</option><option value="male">පිරිමි (Male)</option></select>
       </div>
-      <div class="setting-row">
-        <span>Auto-Voice Reply</span>
-        <input type="checkbox" id="auto-speak">
-      </div>
+      <div class="setting-row"><span>Auto-Voice Reply</span><input type="checkbox" id="auto-speak"></div>
       <div class="setting-row">
         <span>Chat Wallpaper</span>
         <div>
           <input type="file" id="bg-input" accept="image/*" hidden onchange="setWallpaper(event)">
-          <button class="action-btn" onclick="document.getElementById('bg-input').click()">🖼️ පින්තූරයක් තෝරන්න</button>
+          <button class="action-btn" onclick="document.getElementById('bg-input').click()">🖼️ තෝරන්න</button>
           <button class="action-btn" onclick="resetWallpaper()">↺</button>
         </div>
       </div>
-      <div class="note">API Key, Wallpaper සහ Settings ඔබේ දුරකථනයේම ආරක්ෂිතව සුරැකේ.</div>
+      <div class="note">API Key, Wallpaper සහ Settings ඔබේ දුරකථනයේම සුරැකේ.</div>
     </div>
   </div>
 
-  <!-- Account Modal -->
   <div class="modal-bg" id="account-modal" onclick="if(event.target===this)closeModals()">
     <div class="modal">
-      <h3>👤 HelAi ගිණුම <button class="action-btn" onclick="closeModals()">✕</button></h3>
-      <div id="user-status" class="note">දැනට භාවිතා කරන්නේ: <b>Guest Mode (ගිණුමක් නැතිව)</b></div>
+      <h3>👤 HelAi ගිණුම <button class="action-btn" onclick="closeModals()">✖</button></h3>
+      <div id="user-status" class="note">දැනට: <b>Guest Mode (ගිණුමක් නැතිව)</b></div>
       <button class="acc-btn" onclick="mockLogin('Google')">🔵 Google ගිණුමෙන් පිවිසෙන්න</button>
       <button class="acc-btn" onclick="mockLogin('Phone OTP')">📱 දුරකථන අංකයෙන් (OTP)</button>
       <button class="acc-btn" onclick="mockLogin('Email')">📧 Email හා verification code</button>
       <button class="acc-btn" onclick="closeModals()">🚀 Guest ලෙස දිගටම යන්න</button>
-      <div class="note">සැබෑ OTP, Email verification සහ Google Login අපි ඊළඟ පියවරේදී Firebase හරහා සම්බන්ධ කරමු.</div>
     </div>
   </div>
 
   <script>
-    const MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash"];
-
+    const MODELS = ["gemini-3.8-flash", "gemini-3.5-flash-lite"];
     const UI_TEXT = {
       si: {
-        welcome: "ආයුබෝවන්! මම HelAi ✨\n• ඕනෑම ප්‍රශ්නයක් හෝ ලින්ක් එකක් අහන්න\n• 🎨 ඔබලා AI පොටෝ හදන්න (උදා: \"ලස්සන මුහුදු වෙරළක්\")\n• 📎 පොටෝ upload කරන්න හෝ 🎙️ Voice Note යවන්න!",
-        placeholder: "HelAi ගෙන් අහන්න...",
-        thinking: "සිතමින්...",
-        needKey: "කරුණාකර උඩින් ⚙️ සැකසුම් වෙත ගොස් ඔබේ Gemini API Key එක Paste කරලා සුරකින්න.",
-        langName: "Sinhala",
-        strictLang: "IMPORTANT: Reply ONLY in pure Sinhala (සිංහල) script. Do NOT mix in Tamil or Hindi words."
+        welcome: "ආයුබෝවන්! මම HelAi ✨\n• ඕනෑම ප්‍රශ්නයක් හෝ ලින්ක් එකක් අහන්න\n• 🎨 AI චිත්‍රයක් බොත්තමෙන් පොටෝ හදන්න\n• 📎 පොටෝ upload කරන්න හෝ 🎙️ Voice Note යවන්න!",
+        placeholder: "HelAi ගෙන් අහන්න...", thinking: "සිතමින්...",
+        needKey: "කරුණාකර ⚙️ සැකසුම් වෙත ගොස් ඔබේ Gemini API Key එක සුරකින්න.",
+        strictLang: "IMPORTANT: Reply ONLY in pure Sinhala (සිංහල) script. Do NOT mix Tamil or Hindi words."
       },
       en: {
-        welcome: "Hello! I'm HelAi ✨\n• Ask anything or request helpful links\n• Tap 🎨 to generate AI photos\n• Attach 📎 photos or send 🎙️ voice notes!",
-        placeholder: "Ask HelAi...",
-        thinking: "Thinking...",
-        needKey: "Please tap ⚙️ Settings at the top and save your Gemini API Key first.",
-        langName: "English",
+        welcome: "Hello! I'm HelAi ✨\n• Ask anything or request helpful links\n• Tap 🎨 to generate AI images\n• Upload 📎 photos or send 🎙️ voice notes!",
+        placeholder: "Ask HelAi...", thinking: "Thinking...",
+        needKey: "Please tap ⚙️ and save your Gemini API Key first.",
         strictLang: "Reply ONLY in clear English."
       },
       ta: {
         welcome: "வணக்கம்! நான் HelAi ✨ எதுவும் கேளுங்கள், 🎨 AI படம் உருவாக்குங்கள் அல்லது 🎙️ Voice Note அனுப்புங்கள்!",
-        placeholder: "HelAi-இடம் கேளுங்கள்...",
-        thinking: "சிந்திக்கிறது...",
-        needKey: "தயவுசெய்து மேலே உள்ள ⚙️ Settings சென்று உங்கள் API Key-ஐ சேமிக்கவும்.",
-        langName: "Tamil",
+        placeholder: "HelAi-இடம் கேளுங்கள்...", thinking: "சிந்திக்கிறது...",
+        needKey: "தயவுசெய்து ⚙️ சென்று உங்கள் API Key-ஐ சேமிக்கவும்.",
         strictLang: "Reply ONLY in pure Tamil script."
       }
     };
 
-    let attachedFile = null;
-    let mediaRecorder = null;
-    let audioChunks = [];
-    let isRecording = false;
-    let chatHistory = [];
-
+    let attachedFile = null, lastPhotoPart = null, mediaRecorder = null, audioChunks = [], isRecording = false, chatHistory = [];
     const savedBg = localStorage.getItem("helai_bg");
     if (savedBg) document.body.style.backgroundImage = `url('${savedBg}')`;
-
     const savedKey = localStorage.getItem("helai_api_key");
     if (savedKey) document.getElementById("api-key-input").value = savedKey;
 
@@ -329,149 +228,93 @@
       const val = document.getElementById("api-key-input").value.trim();
       if (!val) { alert("කරුණාකර API Key එක Paste කරන්න."); return; }
       localStorage.setItem("helai_api_key", val);
-      alert("API Key එක සාර්ථකව සුරැකුවා! ✅ දැන් චැට් කරන්න.");
+      alert("API Key එක සාර්ථකව සුරැකුවා! ✅");
       closeModals();
     }
-
     function newChat() {
-      chatHistory = [];
+      chatHistory = []; lastPhotoPart = null;
       const lang = document.getElementById("lang-select").value;
       document.getElementById("chat-box").innerHTML = `<div class="msg ai" id="welcome-msg">${UI_TEXT[lang].welcome}</div>`;
     }
-
     function openModal(id) { document.getElementById(id).style.display = "flex"; }
-    function closeModals() {
-      document.querySelectorAll(".modal-bg").forEach(m => m.style.display = "none");
-    }
-    function mockLogin(method) {
-      document.getElementById("user-status").innerHTML =
-        `තෝරාගත්තේ: <b>${method}</b> (ඊළඟ පියවරේදී Firebase සම්බන්ධ කළාම සැබැවින්ම වැඩ කරයි!)`;
-    }
-
+    function closeModals() { document.querySelectorAll(".modal-bg").forEach(m => m.style.display = "none"); }
+    function mockLogin(m) { document.getElementById("user-status").innerHTML = `තෝරාගත්තේ: <b>${m}</b> (Firebase සම්බන්ධ කළාම වැඩ කරයි!)`; }
     function changeLanguage() {
       const lang = document.getElementById("lang-select").value;
       document.getElementById("user-input").placeholder = UI_TEXT[lang].placeholder;
-      const w = document.getElementById("welcome-msg");
-      if (w) w.textContent = UI_TEXT[lang].welcome;
+      const w = document.getElementById("welcome-msg"); if (w) w.textContent = UI_TEXT[lang].welcome;
     }
-
     function setWallpaper(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        document.body.style.backgroundImage = `url('${reader.result}')`;
-        try { localStorage.setItem("helai_bg", reader.result); } catch {}
-      };
-      reader.readAsDataURL(file);
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => { document.body.style.backgroundImage = `url('${r.result}')`; try { localStorage.setItem("helai_bg", r.result); } catch {} };
+      r.readAsDataURL(f);
     }
-    function resetWallpaper() {
-      localStorage.removeItem("helai_bg");
-      document.body.style.backgroundImage = "";
-    }
-
+    function resetWallpaper() { localStorage.removeItem("helai_bg"); document.body.style.backgroundImage = ""; }
     function handleFile(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        const base64 = reader.result.split(",")[1];
-        attachedFile = { mimeType: file.type, data: base64, url: reader.result, name: file.name };
-        const bar = document.getElementById("preview-bar");
-        const content = document.getElementById("preview-content");
-        content.innerHTML = file.type.startsWith("image/")
-          ? `<img src="${reader.result}">`
-          : `<video src="${reader.result}"></video>`;
-        document.getElementById("preview-name").textContent = file.name;
-        bar.style.display = "flex";
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        attachedFile = { mimeType: f.type, data: r.result.split(",")[1], url: r.result, name: f.name };
+        document.getElementById("preview-content").innerHTML = f.type.startsWith("image/") ? `<img src="${r.result}">` : `<video src="${r.result}"></video>`;
+        document.getElementById("preview-name").textContent = f.name;
+        document.getElementById("preview-bar").style.display = "flex";
       };
-      reader.readAsDataURL(file);
+      r.readAsDataURL(f);
     }
-    function clearAttachment() {
-      attachedFile = null;
-      document.getElementById("preview-bar").style.display = "none";
-      document.getElementById("file-input").value = "";
-    }
+    function clearAttachment() { attachedFile = null; document.getElementById("preview-bar").style.display = "none"; document.getElementById("file-input").value = ""; }
 
     function formatRichText(text) {
-      let safe = text
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;");
-      safe = safe.replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
-      safe = safe.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
-        '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
-      safe = safe.replace(/(?<!href="|">)(https?:\/\/[^\s<)]+)/g,
-        '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
-      return safe;
+      let s = text.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+      s = s.replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
+      s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+      s = s.replace(/(?<!href="|">)(https?:\/\/[^\s<)]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+      return s;
     }
-
     function speakText(text) {
-      if (!("speechSynthesis" in window)) return;
+      if (!("speechSynthesis" in window)) { alert("මේ බ්‍රවුසර් එකේ කටහඬ පහසුකම නැහැ."); return; }
       window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      const gender = document.getElementById("voice-gender").value;
-      const lang = document.getElementById("lang-select").value;
-      utter.lang = lang === "si" ? "si-LK" : (lang === "ta" ? "ta-IN" : "en-US");
-      utter.pitch = gender === "female" ? 1.25 : 0.8;
-      utter.rate = 0.98;
-      window.speechSynthesis.speak(utter);
+      const u = new SpeechSynthesisUtterance(text);
+      const g = document.getElementById("voice-gender").value;
+      const l = document.getElementById("lang-select").value;
+      u.lang = l === "si" ? "si-LK" : (l === "ta" ? "ta-IN" : "en-US");
+      u.pitch = g === "female" ? 1.25 : 0.8; u.rate = 0.98;
+      window.speechSynthesis.speak(u);
     }
-
     function addMessage(text, sender, media = null) {
-      const chatBox = document.getElementById("chat-box");
-      const div = document.createElement("div");
-      div.className = "msg " + sender;
+      const box = document.getElementById("chat-box");
+      const div = document.createElement("div"); div.className = "msg " + sender;
       if (media) {
         if (media.type === "image") div.innerHTML += `<img src="${media.url}">`;
         if (media.type === "video") div.innerHTML += `<video src="${media.url}" controls></video>`;
         if (media.type === "audio") div.innerHTML += `<audio src="${media.url}" controls></audio>`;
       }
-      const textDiv = document.createElement("div");
-      textDiv.innerHTML = formatRichText(text || "");
-      div.appendChild(textDiv);
-
+      const textDiv = document.createElement("div"); textDiv.innerHTML = formatRichText(text || ""); div.appendChild(textDiv);
       if (sender === "ai") {
-        const actions = document.createElement("div");
-        actions.className = "msg-actions";
-        const sb = document.createElement("button");
-        sb.className = "small-btn";
-        sb.innerHTML = "🔊 අසන්න";
-        sb.onclick = () => speakText(textDiv.textContent);
-        actions.appendChild(sb);
-        div.appendChild(actions);
+        const act = document.createElement("div"); act.className = "msg-actions";
+        const sb = document.createElement("button"); sb.className = "small-btn"; sb.textContent = "🔊 අසන්න";
+        sb.onclick = () => speakText(textDiv.textContent); act.appendChild(sb); div.appendChild(act);
       }
-      chatBox.appendChild(div);
-      chatBox.scrollTop = chatBox.scrollHeight;
+      box.appendChild(div); box.scrollTop = box.scrollHeight;
       return { div, textDiv };
     }
 
     async function callGemini(contents, apiKey, lang, customSys = null) {
       let lastError = "සම්බන්ධ වීමට නොහැකි විය.";
-      const sysText = customSys || `You are HelAi, a helpful AI assistant from Sri Lanka. ${UI_TEXT[lang].strictLang} When users ask for websites, videos, songs, or places, provide real, helpful clickable links in Markdown format like [YouTube Search](https://www.youtube.com/results?search_query=...) or official https:// URLs. Never make up broken links.`;
+      const sys = customSys || `You are HelAi, a helpful AI assistant from Sri Lanka. ${UI_TEXT[lang].strictLang} When users ask for websites, videos, songs, or places, provide real clickable Markdown links like [YouTube Search](https://www.youtube.com/results?search_query=...) or official https:// URLs.`;
       for (const model of MODELS) {
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 20000);
+        const c = new AbortController(); const t = setTimeout(() => c.abort(), 22000);
         try {
-          const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
-          const res = await fetch(url, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            signal: controller.signal,
-            body: JSON.stringify({
-              system_instruction: { parts: [{ text: sysText }] },
-              contents
-            })
+          const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+            method: "POST", headers: { "Content-Type": "application/json" }, signal: c.signal,
+            body: JSON.stringify({ system_instruction: { parts: [{ text: sys }] }, contents, generationConfig: { maxOutputTokens: 1024 } })
           });
-          clearTimeout(timer);
-          const data = await res.json();
-          const reply = data.candidates?.[0]?.content?.parts?.[0]?.text;
+          clearTimeout(t);
+          const d = await r.json();
+          const reply = d.candidates?.[0]?.content?.parts?.[0]?.text;
           if (reply) return reply;
-          lastError = data.error?.message || `HTTP ${res.status}`;
-        } catch (err) {
-          clearTimeout(timer);
-          lastError = err.name === "AbortError" ? "වෙලාව ඉක්මවා ගියා (Timeout). නැවත උත්සාහ කරන්න." : err.message;
-        }
+          lastError = d.error?.message || `HTTP ${r.status}`;
+        } catch (e) { clearTimeout(t); lastError = e.name === "AbortError" ? "Timeout — නැවත උත්සාහ කරන්න." : e.message; }
       }
       throw new Error(lastError);
     }
@@ -481,148 +324,94 @@
       const lang = document.getElementById("lang-select").value;
       const apiKey = (localStorage.getItem("helai_api_key") || "").trim();
       let userPrompt = input.value.trim();
-
       if (!userPrompt) {
-        userPrompt = prompt("ඔබට අඳින්න අවශ්‍ය චිත්‍රය විස්තර කරන්න:\n(උදා: ලස්සන මුහුදු වෙරළක් හිරු බැස යන වෙලාවේ)");
+        userPrompt = prompt("ඔබට හදන්න ඕනේ පොටෝ එක විස්තර කරන්න:");
         if (!userPrompt || !userPrompt.trim()) return;
-      } else {
-        input.value = "";
-      }
-
+      } else input.value = "";
       addMessage("🎨 " + userPrompt, "user");
-      const loadingObj = addMessage("🎨 චිත්‍රය අඳිමින් පවතී... (තත්පර 10–20ක් රැඳී සිටින්න)", "ai");
-
-      let englishPrompt = userPrompt;
+      const lo = addMessage("🎨 පොටෝ එක හදමින් පවතී... (තත්පර 10–25ක් ඉන්න)", "ai");
+      let enPrompt = userPrompt;
       if (apiKey) {
         try {
-          englishPrompt = await callGemini(
-            [{ role: "user", parts: [{ text: userPrompt }] }],
-            apiKey,
-            lang,
-            "Convert the user's photo description into one short, vivid, photorealistic English image generation prompt. Return ONLY the English prompt, nothing else."
+          enPrompt = await callGemini(
+            [{ role: "user", parts: [{ text: userPrompt }] }], apiKey, lang,
+            "Translate the user's exact image description into clear, faithful English. Keep EVERY subject and detail the user asked for without adding unrelated random objects. Output ONLY the English phrase."
           );
         } catch {}
       }
-
-      const seed = Math.floor(Math.random() * 99999);
-      const imgUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(englishPrompt.trim())}?width=768&height=768&seed=${seed}`;
-
-      const img = document.createElement("img");
-      img.alt = userPrompt;
+      const imgUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(enPrompt.trim())}?width=768&height=768&seed=${Math.floor(Math.random()*99999)}`;
+      const img = document.createElement("img"); img.alt = userPrompt;
       img.onload = () => {
-        loadingObj.textDiv.textContent = "ඔබේ AI චිත්‍රය සූදානම්! ✨";
-        loadingObj.div.insertBefore(img, loadingObj.textDiv);
-        const actions = loadingObj.div.querySelector(".msg-actions");
-        const openLink = document.createElement("a");
-        openLink.className = "small-btn";
-        openLink.href = imgUrl;
-        openLink.target = "_blank";
-        openLink.innerHTML = "⬇️ බාගන්න";
-        actions.appendChild(openLink);
-        const chatBox = document.getElementById("chat-box");
-        chatBox.scrollTop = chatBox.scrollHeight;
+        lo.textDiv.textContent = "ඔබේ AI පොටෝ එක සූදානම්! ✨";
+        lo.div.insertBefore(img, lo.textDiv);
+        const dl = document.createElement("a"); dl.className = "small-btn"; dl.href = imgUrl; dl.target = "_blank"; dl.textContent = "⬇️ බාගන්න";
+        lo.div.querySelector(".msg-actions").appendChild(dl);
+        document.getElementById("chat-box").scrollTop = document.getElementById("chat-box").scrollHeight;
       };
-      img.onerror = () => {
-        loadingObj.textDiv.innerHTML = formatRichText(
-          "අළුත් චිත්‍ර සේවාව කාර්යබහුලයි (තත්පර 45කට පසු නැවත උත්සාහ කරන්න).\nවිකල්ප ලින්ක් එක: [Open Image](" + imgUrl + ")"
-        );
-      };
+      img.onerror = () => { lo.textDiv.innerHTML = formatRichText("දැනට නොමිලේ පොටෝ සේවාව කාර්යබහුලයි (තත්පර 45කින් නැවත උත්සාහ කරන්න).\n[Open Image](" + imgUrl + ")"); };
       img.src = imgUrl;
     }
 
-    async function sendPartsToAI(parts, loadingObj, lang, apiKey, textForHistory) {
+    async function sendPartsToAI(parts, lo, lang, apiKey, histText) {
       const contents = [...chatHistory.slice(-10), { role: "user", parts }];
       try {
         const reply = await callGemini(contents, apiKey, lang);
-        loadingObj.textDiv.innerHTML = formatRichText(reply);
-        if (textForHistory) {
-          chatHistory.push({ role: "user", parts: [{ text: textForHistory }] });
+        lo.textDiv.innerHTML = formatRichText(reply);
+        if (histText) {
+          chatHistory.push({ role: "user", parts: [{ text: histText }] });
           chatHistory.push({ role: "model", parts: [{ text: reply }] });
         }
-        if (document.getElementById("auto-speak").checked) speakText(loadingObj.textDiv.textContent);
-      } catch (err) {
-        loadingObj.textDiv.textContent = "දෝෂය: " + err.message;
-      }
+        if (document.getElementById("auto-speak").checked) speakText(lo.textDiv.textContent);
+      } catch (e) { lo.textDiv.textContent = "දෝෂය: " + e.message; }
     }
 
     async function sendMessage() {
-      const input = document.getElementById("user-input");
-      const lang = document.getElementById("lang-select").value;
-      const text = input.value.trim();
+      const input = document.getElementById("user-input"), btn = document.getElementById("send-btn");
+      const lang = document.getElementById("lang-select").value, text = input.value.trim();
       const apiKey = (localStorage.getItem("helai_api_key") || "").trim();
-
       if (!text && !attachedFile) return;
-
-      let mediaPreview = null;
-      const parts = [];
+      let mediaPreview = null; const parts = [];
       if (attachedFile) {
         const isImg = attachedFile.mimeType.startsWith("image/");
         mediaPreview = { type: isImg ? "image" : "video", url: attachedFile.url };
-        if (isImg) {
-          parts.push({ inline_data: { mime_type: attachedFile.mimeType, data: attachedFile.data } });
-        }
+        if (isImg) { lastPhotoPart = { inline_data: { mime_type: attachedFile.mimeType, data: attachedFile.data } }; parts.push(lastPhotoPart); }
+      } else if (lastPhotoPart && (text.includes("?") || text.includes("පොටෝ") || text.includes("මේක") || text.includes("photo"))) {
+        parts.push(lastPhotoPart);
       }
-      if (text) parts.push({ text });
-      else if (attachedFile) parts.push({ text: "Describe this clearly." });
-
+      parts.push({ text: text || "Describe this clearly." });
       addMessage(text || attachedFile.name, "user", mediaPreview);
-      input.value = "";
-      clearAttachment();
-
-      if (!apiKey) {
-        addMessage(UI_TEXT[lang].needKey, "ai");
-        return;
-      }
-
-      const btn = document.getElementById("send-btn");
+      input.value = ""; clearAttachment();
+      if (!apiKey) { addMessage(UI_TEXT[lang].needKey, "ai"); return; }
       btn.disabled = true;
-      const loadingObj = addMessage(UI_TEXT[lang].thinking, "ai");
-      await sendPartsToAI(parts, loadingObj, lang, apiKey, text || "[Photo]");
+      const lo = addMessage(UI_TEXT[lang].thinking, "ai");
+      await sendPartsToAI(parts, lo, lang, apiKey, text || "[Photo]");
       btn.disabled = false;
     }
 
     async function toggleVoiceNote() {
-      const micBtn = document.getElementById("mic-btn");
-      const lang = document.getElementById("lang-select").value;
+      const micBtn = document.getElementById("mic-btn"), lang = document.getElementById("lang-select").value;
       if (!isRecording) {
         try {
           const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
           const mimeType = MediaRecorder.isTypeSupported("audio/webm") ? "audio/webm" : "audio/mp4";
-          mediaRecorder = new MediaRecorder(stream, { mimeType });
-          audioChunks = [];
+          mediaRecorder = new MediaRecorder(stream, { mimeType }); audioChunks = [];
           mediaRecorder.ondataavailable = e => { if (e.data.size > 0) audioChunks.push(e.data); };
           mediaRecorder.onstop = async () => {
             stream.getTracks().forEach(t => t.stop());
             const blob = new Blob(audioChunks, { type: mimeType });
-            const url = URL.createObjectURL(blob);
-            addMessage("Voice Note", "user", { type: "audio", url });
-
+            addMessage("Voice Note", "user", { type: "audio", url: URL.createObjectURL(blob) });
             const apiKey = (localStorage.getItem("helai_api_key") || "").trim();
             if (!apiKey) { addMessage(UI_TEXT[lang].needKey, "ai"); return; }
-
-            const loadingObj = addMessage(UI_TEXT[lang].thinking, "ai");
-            const reader = new FileReader();
-            reader.onload = async () => {
-              const base64Audio = reader.result.split(",")[1];
-              const parts = [
-                { inline_data: { mime_type: mimeType, data: base64Audio } },
-                { text: "Listen carefully to this voice note and reply helpfully in the same language." }
-              ];
-              await sendPartsToAI(parts, loadingObj, lang, apiKey, "[Voice Note]");
+            const lo = addMessage(UI_TEXT[lang].thinking, "ai");
+            const r = new FileReader();
+            r.onload = async () => {
+              await sendPartsToAI([{ inline_data: { mime_type: mimeType, data: r.result.split(",")[1] } }, { text: "Listen carefully to this voice note and reply helpfully in the same language." }], lo, lang, apiKey, "[Voice Note]");
             };
-            reader.readAsDataURL(blob);
+            r.readAsDataURL(blob);
           };
-          mediaRecorder.start();
-          isRecording = true;
-          micBtn.classList.add("recording");
-        } catch {
-          alert("Mic අවසරය (Allow) දෙන්න — එවිට Voice Note වැඩ කරයි!");
-        }
-      } else {
-        mediaRecorder.stop();
-        isRecording = false;
-        micBtn.classList.remove("recording");
-      }
+          mediaRecorder.start(); isRecording = true; micBtn.classList.add("recording");
+        } catch { alert("Mic අවසරය (Allow) දෙන්න — එවිට Voice Note වැඩ කරයි!"); }
+      } else { mediaRecorder.stop(); isRecording = false; micBtn.classList.remove("recording"); }
     }
   </script>
 </body>
