@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>HelAi</title>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: linear-gradient(160deg, #0b1020 0%, #141a35 55%, #091826 100%);
+      background-size: cover;
+      background-position: center;
+      color: #f1f5f9;
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      overflow: hidden;
+    }
+    #overlay {
+      position: fixed; inset: 0;
+      background: rgba(8, 12, 24, 0.58);
+      pointer-events: none; z-index: 0;
+    }
+    header, #chat-box, #preview-bar, #input-area { position: relative; z-index: 1; }
+
+    header {
+      padding: 10px 14px;
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 18px; }
+    .logo {
+      width: 30px; height: 30px; border-radius: 10px;
+      background: linear-gradient(135deg, #38bdf8, #818cf8, #f472b6);
+      display: grid; place-items: center; font-size: 15px;
+    }
+    .head-actions { display: flex; align-items: center; gap: 6px; }
+    select, .icon-btn {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 10px;
+      padding: 6px 8px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .icon-btn { font-size: 16px; padding: 6px 9px; }
+
+    #chat-box {
+      flex: 1; overflow-y: auto; padding: 14px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .msg {
+      max-width: 84%; padding: 10px 14px; border-radius: 16px;
+      line-height: 1.5; font-size: 14.5px; white-space: pre-wrap; word-wrap: break-word;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.22);
+    }
+    .user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      border-bottom-right-radius: 4px;
+    }
+    .ai {
+      align-self: flex-start;
+      background: rgba(30, 41, 59, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-bottom-left-radius: 4px;
+    }
+    .msg img, .msg video {
+      max-width: 100%; border-radius: 10px; margin-bottom: 6px; display: block;
+    }
+    .msg audio { width: 210px; height: 34px; margin-top: 4px; }
+    .speak-btn {
+      margin-top: 6px; padding: 3px 9px; font-size: 12px;
+      border-radius: 8px; border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.08); color: #e2e8f0; cursor: pointer;
+    }
+
+    #preview-bar {
+      display: none; padding: 6px 12px;
+      background: rgba(15, 23, 42, 0.85);
+      border-top: 1px solid rgba(255,255,255,0.1);
+      align-items: center; gap: 10px; font-size: 12px;
+    }
+    #preview-bar img, #preview-bar video { height: 42px; border-radius: 6px; }
+
+    #input-area {
+      display: flex; align-items: center; gap: 6px; padding: 10px;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    #user-input {
+      flex: 1; padding: 10px 14px; border-radius: 22px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.08); color: #fff;
+      font-size: 14.5px; outline: none;
+    }
+    .round-btn {
+      width: 40px; height: 40px; border-radius: 50%; border: none;
+      display: grid; place-items: center; font-size: 17px; cursor: pointer;
+      background: rgba(255,255,255,0.12); color: #fff; flex-shrink: 0;
+    }
+    #send-btn {
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      font-weight: bold;
+    }
+    .recording { background: #ef4444 !important; animation: pulse 1s infinite; }
+    @keyframes pulse { 50% { opacity: 0.6; } }
+
+    .modal-bg {
+      display: none; position: fixed; inset: 0; z-index: 10;
+      background: rgba(0,0,0,0.68); align-items: flex-end; justify-content: center;
+    }
+    .modal {
+      width: 100%; max-width: 480px; background: #161e31;
+      border-top-left-radius: 20px; border-top-right-radius: 20px;
+      padding: 18px; border-top: 1px solid rgba(255,255,255,0.15);
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .modal h3 { margin: 0; font-size: 16px; display: flex; justify-content: space-between; align-items: center; }
+    .setting-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 14px;
+    }
+    .key-box {
+      width: 100%; padding: 9px 10px; border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08);
+      color: #fff; font-size: 13px; margin-top: 6px;
+    }
+    .save-btn {
+      margin-top: 6px; width: 100%; padding: 9px; border-radius: 10px; border: none;
+      background: linear-gradient(135deg, #38bdf8, #6366f1); color: #fff; font-weight: bold; cursor: pointer;
+    }
+    .acc-btn {
+      width: 100%; padding: 10px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.08); color: #fff; font-size: 14px; cursor: pointer;
+    }
+    .note { font-size: 11.5px; color: #94a3b8; line-height: 1.4; }
+  </style>
+</head>
+<body>
+  <div id="overlay"></div>
+
+  <header>
+    <div class="brand"><div class="logo">✨</div><span>HelAi</span></div>
+    <div class="head-actions">
+      <select id="lang-select" onchange="changeLanguage()">
+        <option value="si">සිංහල</option>
+        <option value="en">English</option>
+        <option value="ta">தமிழ்</option>
+      </select>
+      <button class="icon-btn" onclick="openModal('account-modal')" title="Account">👤</button>
+      <button class="icon-btn" onclick="openModal('settings-modal')" title="Settings">⚙️</button>
+    </div>
+  </header>
+
+  <div id="chat-box">
+    <div class="msg ai" id="welcome-msg">ආයුබෝවන්! මම HelAi ✨ පටන් ගන්න උඩින් ⚙️ ඔබලා ඔබේ Gemini API Key එක සුරකින්න. ඊටපස්සේ ඕනෑම ප්‍රශ්නයක් අහන්න!</div>
+  </div>
+
+  <div id="preview-bar">
+    <span id="preview-content"></span>
+    <span id="preview-name"></span>
+    <button class="icon-btn" onclick="clearAttachment()">✖</button>
+  </div>
+
+  <div id="input-area">
+    <input type="file" id="file-input" accept="image/*,video/*" hidden onchange="handleFile(event)">
+    <button class="round-btn" onclick="document.getElementById('file-input').click()" title="Upload Photo/Video">📎</button>
+    <input type="text" id="user-input" placeholder="HelAi ගෙන් අහන්න..." />
+    <button class="round-btn" id="mic-btn" onclick="toggleVoiceNote()" title="Voice Note">🎙️</button>
+    <button class="round-btn" id="send-btn" onclick="sendMessage()">➤</button>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-bg" id="settings-modal" onclick="if(event.target===this)closeModals()">
+    <div class="modal">
+      <h3>⚙️ Settings <button class="icon-btn" onclick="closeModals()">✖</button></h3>
+      <div>
+        <div style="font-size:13px;">Gemini API Key (Google AI Studio)</div>
+        <input type="password" id="api-key-input" class="key-box" placeholder="AIzaSy... මෙතනට Paste කරන්න">
+        <button class="save-btn" onclick="saveApiKey()">💾 API Key එක සුරකින්න</button>
+      </div>
+      <div class="setting-row">
+        <span>AI කටහඬ (Voice)</span>
+        <select id="voice-gender">
+          <option value="female">ගැහැණු (Female)</option>
+          <option value="male">පිරිමි (Male)</option>
+        </select>
+      </div>
+      <div class="setting-row">
+        <span>Auto-Voice Reply</span>
+        <input type="checkbox" id="auto-speak">
+      </div>
+      <div class="setting-row">
+        <span>Chat Wallpaper</span>
+        <div>
+          <input type="file" id="bg-input" accept="image/*" hidden onchange="setWallpaper(event)">
+          <button class="icon-btn" onclick="document.getElementById('bg-input').click()">🖼️ තෝරන්න</button>
+          <button class="icon-btn" onclick="resetWallpaper()">↺</button>
+        </div>
+      </div>
+      <div class="note">API Key, Wallpaper සහ Settings ඔබේ දුරකථනයේම ආරක්ෂිතව සුරැකේ.</div>
+    </div>
+  </div>
+
+  <!-- Account Modal -->
+  <div class="modal-bg" id="account-modal" onclick="if(event.target===this)closeModals()">
+    <div class="modal">
+      <h3>👤 HelAi ගිණුම <button class="icon-btn" onclick="closeModals()">✖</button></h3>
+      <div id="user-status" class="note">දැනට භාවිතා කරන්නේ: <b>Guest Mode (ගිණුමක් නැතිව)</b></div>
+      <button class="acc-btn" onclick="mockLogin('Google')">🔵 Google ගිණුමෙන් පිවිසෙන්න</button>
+      <button class="acc-btn" onclick="mockLogin('Phone OTP')">📱 දුරකථන අංකයෙන් (OTP)</button>
+      <button class="acc-btn" onclick="mockLogin('Email')">📧 Email හා verification code</button>
+      <button class="acc-btn" onclick="closeModals()">🚀 Guest ලෙස දිගටම යන්න</button>
+      <div class="note">සැබෑ OTP, Email verification සහ Google Login අපි ඊළඟ පියවරේදී Firebase හරහා සම්බන්ධ කරමු.</div>
+    </div>
+  </div>
+
+  <script>
+    const MODEL_NAME = "gemini-3.8-flash";
+
+    const UI_TEXT = {
+      si: {
+        welcome: "ආයුබෝවන්! මම HelAi ✨ පටන් ගන්න උඩින් ⚙️ ඔබලා ඔබේ Gemini API Key එක සුරකින්න. ඊටපස්සේ ඕනෑම ප්‍රශ්නයක් අහන්න!",
+        placeholder: "HelAi ගෙන් අහන්න...",
+        thinking: "සිතමින්...",
+        needKey: "කරුණාකර උඩින් ⚙️ Settings වෙත ගොස් ඔබේ Google AI Studio API Key (AIza...) එක Paste කරලා සුරකින්න.",
+        langName: "Sinhala"
+      },
+      en: {
+        welcome: "Hello! I'm HelAi ✨ Tap ⚙️ at the top to save your Gemini API Key, then ask anything!",
+        placeholder: "Ask HelAi...",
+        thinking: "Thinking...",
+        needKey: "Please tap ⚙️ Settings at the top and save your Google AI Studio API Key (AIza...) first.",
+        langName: "English"
+      },
+      ta: {
+        welcome: "வணக்கம்! நான் HelAi ✨ மேலே உள்ள ⚙️ அழுத்தி உங்கள் Gemini API Key-ஐ சேமிக்கவும்!",
+        placeholder: "HelAi-இடம் கேளுங்கள்...",
+        thinking: "சிந்திக்கிறது...",
+        needKey: "தயவுசெய்து மேலே உள்ள ⚙️ Settings சென்று உங்கள் API Key-ஐ சேமிக்கவும்.",
+        langName: "Tamil"
+      }
+    };
+
+    let attachedFile = null;
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let isRecording = false;
+
+    const savedBg = localStorage.getItem("helai_bg");
+    if (savedBg) document.body.style.backgroundImage = `url('${savedBg}')`;
+
+    const savedKey = localStorage.getItem("helai_api_key");
+    if (savedKey) document.getElementById("api-key-input").value = savedKey;
+
+    function saveApiKey() {
+      const val = document.getElementById("api-key-input").value.trim();
+      if (!val) { alert("කරුණාකර API Key එක Paste කරන්න."); return; }
+      localStorage.setItem("helai_api_key", val);
+      alert("API Key එක සාර්ථකව සුරැකුවා! ✅ දැන් චැට් කරන්න.");
+      closeModals();
+    }
+
+    function openModal(id) { document.getElementById(id).style.display = "flex"; }
+    function closeModals() {
+      document.querySelectorAll(".modal-bg").forEach(m => m.style.display = "none");
+    }
+    function mockLogin(method) {
+      document.getElementById("user-status").innerHTML =
+        `තෝරාගත්තේ: <b>${method}</b> (ඊළඟ පියවරේදී Firebase සම්බන්ධ කළාම සැබැවින්ම වැඩ කරයි!)`;
+    }
+
+    function changeLanguage() {
+      const lang = document.getElementById("lang-select").value;
+      document.getElementById("user-input").placeholder = UI_TEXT[lang].placeholder;
+      document.getElementById("welcome-msg").textContent = UI_TEXT[lang].welcome;
+    }
+
+    function setWallpaper(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.body.style.backgroundImage = `url('${reader.result}')`;
+        try { localStorage.setItem("helai_bg", reader.result); } catch {}
+      };
+      reader.readAsDataURL(file);
+    }
+    function resetWallpaper() {
+      localStorage.removeItem("helai_bg");
+      document.body.style.backgroundImage = "";
+    }
+
+    function handleFile(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const base64 = reader.result.split(",")[1];
+        attachedFile = { mimeType: file.type, data: base64, url: reader.result, name: file.name };
+        const bar = document.getElementById("preview-bar");
+        const content = document.getElementById("preview-content");
+        content.innerHTML = file.type.startsWith("image/")
+          ? `<img src="${reader.result}">`
+          : `<video src="${reader.result}"></video>`;
+        document.getElementById("preview-name").textContent = file.name;
+        bar.style.display = "flex";
+      };
+      reader.readAsDataURL(file);
+    }
+    function clearAttachment() {
+      attachedFile = null;
+      document.getElementById("preview-bar").style.display = "none";
+      document.getElementById("file-input").value = "";
+    }
+
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      const gender = document.getElementById("voice-gender").value;
+      const lang = document.getElementById("lang-select").value;
+      utter.lang = lang === "si" ? "si-LK" : (lang === "ta" ? "ta-IN" : "en-US");
+      utter.pitch = gender === "female" ? 1.25 : 0.8;
+      utter.rate = 0.98;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function addMessage(text, sender, media = null) {
+      const chatBox = document.getElementById("chat-box");
+      const div = document.createElement("div");
+      div.className = "msg " + sender;
+      if (media) {
+        if (media.type === "image") div.innerHTML += `<img src="${media.url}">`;
+        if (media.type === "video") div.innerHTML += `<video src="${media.url}" controls></video>`;
+        if (media.type === "audio") div.innerHTML += `<audio src="${media.url}" controls></audio>`;
+      }
+      if (text) {
+        const span = document.createElement("div");
+        span.textContent = text;
+        div.appendChild(span);
+      }
+      if (sender === "ai" && text) {
+        const sb = document.createElement("button");
+        sb.className = "speak-btn";
+        sb.textContent = "🔊 අහන්න";
+        sb.onclick = () => speakText(spanText(div));
+        div.appendChild(sb);
+      }
+      chatBox.appendChild(div);
+      chatBox.scrollTop = chatBox.scrollHeight;
+      return div;
+    }
+    function spanText(el) {
+      const firstDiv = el.querySelector("div");
+      return firstDiv ? firstDiv.textContent : "";
+    }
+
+    async function sendMessage() {
+      const input = document.getElementById("user-input");
+      const btn = document.getElementById("send-btn");
+      const lang = document.getElementById("lang-select").value;
+      const text = input.value.trim();
+      const apiKey = (localStorage.getItem("helai_api_key") || "").trim();
+
+      if (!text && !attachedFile) return;
+
+      let mediaPreview = null;
+      const parts = [];
+      if (attachedFile) {
+        const isImg = attachedFile.mimeType.startsWith("image/");
+        mediaPreview = { type: isImg ? "image" : "video", url: attachedFile.url };
+        if (isImg) {
+          parts.push({ inline_data: { mime_type: attachedFile.mimeType, data: attachedFile.data } });
+        }
+      }
+      if (text) parts.push({ text });
+      else if (attachedFile) parts.push({ text: "Describe this clearly." });
+
+      addMessage(text || attachedFile.name, "user", mediaPreview);
+      input.value = "";
+      clearAttachment();
+
+      if (!apiKey) {
+        addMessage(UI_TEXT[lang].needKey, "ai");
+        return;
+      }
+
+      btn.disabled = true;
+      const loadingMsg = addMessage(UI_TEXT[lang].thinking, "ai");
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+      try {
+        const res = await fetch(apiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            system_instruction: {
+              parts: [{ text: `You are HelAi, a friendly, smart AI assistant from Sri Lanka. Always reply in ${UI_TEXT[lang].langName} unless asked otherwise. Follow safety rules.` }]
+            },
+            contents: [{ parts }]
+          })
+        });
+        const data = await res.json();
+        const reply = data.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (reply) {
+          loadingMsg.querySelector("div").textContent = reply;
+          if (document.getElementById("auto-speak").checked) speakText(reply);
+        } else {
+          loadingMsg.querySelector("div").textContent = "දෝෂය: " + (data.error?.message || "නැවත උත්සාහ කරන්න.");
+        }
+      } catch (err) {
+        loadingMsg.querySelector("div").textContent = "දෝෂය: " + err.message;
+      }
+      btn.disabled = false;
+    }
+
+    async function toggleVoiceNote() {
+      const micBtn = document.getElementById("mic-btn");
+      if (!isRecording) {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          mediaRecorder = new MediaRecorder(stream);
+          audioChunks = [];
+          mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+          mediaRecorder.onstop = () => {
+            const blob = new Blob(audioChunks, { type: "audio/webm" });
+            const url = URL.createObjectURL(blob);
+            addMessage("Voice Note", "user", { type: "audio", url });
+            addMessage("Voice Note එක ලැබුණා! ඊළඟ පියවරේදී මේක text කරලා AI එකට යවමු.", "ai");
+            stream.getTracks().forEach(t => t.stop());
+          };
+          mediaRecorder.start();
+          isRecording = true;
+          micBtn.classList.add("recording");
+        } catch {
+          alert("මේ ඇප් එකෙන් Mic අවසරය නැහැ. GitHub Pages හරහා Chrome එකෙන් open කළාම Voice Note වැඩ කරයි!");
+        }
+      } else {
+        mediaRecorder.stop();
+        isRecording = false;
+        micBtn.classList.remove("recording");
+      }
+    }
+  </script>
+</body>
+</html>
