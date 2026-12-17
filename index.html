@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>HelAi</title>
+  <title>HelAi - ශ්‍රී ලාංකේය AI සහායකයා</title>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
@@ -37,10 +37,11 @@
       min-height: 54px; display: flex; align-items: center; justify-content: center;
       overflow: hidden; padding: 2px 0;
     }
-    #chat-box {
-      flex: 1; overflow-y: auto; padding: 12px;
-      display: flex; flex-direction: column; gap: 12px;
+    #native-ad-box {
+      background: rgba(15,23,42,0.65); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px; padding: 6px; overflow: hidden; max-width: 100%;
     }
+    #chat-box { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 12px; }
     .msg {
       max-width: 88%; padding: 10px 14px; border-radius: 16px;
       line-height: 1.55; font-size: 14.5px; white-space: pre-wrap; word-wrap: break-word;
@@ -98,8 +99,6 @@
     }
     .modal h3 { margin: 0; font-size: 16px; display: flex; justify-content: space-between; align-items: center; }
     .setting-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 13.5px; }
-    .key-box { width: 100%; padding: 9px 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); color: #fff; font-size: 13px; margin-top: 6px; }
-    .save-btn { margin-top: 6px; width: 100%; padding: 10px; border-radius: 10px; border: none; background: linear-gradient(135deg, #38bdf8, #6366f1); color: #fff; font-weight: bold; cursor: pointer; }
     .acc-btn { width: 100%; padding: 10px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.08); color: #fff; font-size: 13.5px; cursor: pointer; }
     .note { font-size: 11.5px; color: #94a3b8; line-height: 1.45; }
   </style>
@@ -139,6 +138,10 @@
 • ඕනෑම ප්‍රශ්නයක් හෝ ලින්ක් එකක් අහන්න
 • 🎨 AI චිත්‍රයක් බොත්තමෙන් පොටෝ හදන්න
 • 📎 පොටෝ upload කරන්න හෝ 🎙️ Voice Note යවන්න!</div>
+    <div id="native-ad-box">
+      <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/48eba9b3a4fc100ae738ec92d2210645"></script>
+      <div id="container-48eba9b3a4fc100ae738ec92d2210645"></div>
+    </div>
   </div>
 
   <div id="preview-bar">
@@ -162,11 +165,6 @@
   <div class="modal-bg" id="settings-modal" onclick="if(event.target===this)closeModals()">
     <div class="modal">
       <h3>⚙️ සැකසුම් <button class="action-btn" onclick="closeModals()">✖</button></h3>
-      <div>
-        <div style="font-size:13px;">Gemini API Key (Google AI Studio)</div>
-        <input type="password" id="api-key-input" class="key-box" placeholder="AQ... මෙතනට Paste කරන්න">
-        <button class="save-btn" onclick="saveApiKey()">💾 API Key එක සුරකින්න</button>
-      </div>
       <div class="setting-row">
         <span>AI කටහඬ</span>
         <select id="voice-gender"><option value="female">ගැහැණු (Female)</option><option value="male">පිරිමි (Male)</option></select>
@@ -180,7 +178,7 @@
           <button class="action-btn" onclick="resetWallpaper()">↺</button>
         </div>
       </div>
-      <div class="note">API Key, Wallpaper සහ Settings ඔබේ දුරකථනයේම සුරැකේ.</div>
+      <div class="note">HelAi දැන් නොමිලේ ඕනෑම කෙනෙකුට කෙළින්ම භාවිතා කළ හැකියි! Wallpaper සහ Settings ඔබේ දුරකථනයේම සුරැකේ.</div>
     </div>
   </div>
 
@@ -196,24 +194,22 @@
   </div>
 
   <script>
+    const PROXY_URL = "https://helai-api.supunnirmalweerasingha.workers.dev";
     const MODELS = ["gemini-3.8-flash", "gemini-3.5-flash-lite"];
     const UI_TEXT = {
       si: {
         welcome: "ආයුබෝවන්! මම HelAi ✨\n• ඕනෑම ප්‍රශ්නයක් හෝ ලින්ක් එකක් අහන්න\n• 🎨 AI චිත්‍රයක් බොත්තමෙන් පොටෝ හදන්න\n• 📎 පොටෝ upload කරන්න හෝ 🎙️ Voice Note යවන්න!",
         placeholder: "HelAi ගෙන් අහන්න...", thinking: "සිතමින්...",
-        needKey: "කරුණාකර ⚙️ සැකසුම් වෙත ගොස් ඔබේ Gemini API Key එක සුරකින්න.",
         strictLang: "IMPORTANT: Reply ONLY in pure Sinhala (සිංහල) script. Do NOT mix Tamil or Hindi words."
       },
       en: {
         welcome: "Hello! I'm HelAi ✨\n• Ask anything or request helpful links\n• Tap 🎨 to generate AI images\n• Upload 📎 photos or send 🎙️ voice notes!",
         placeholder: "Ask HelAi...", thinking: "Thinking...",
-        needKey: "Please tap ⚙️ and save your Gemini API Key first.",
         strictLang: "Reply ONLY in clear English."
       },
       ta: {
         welcome: "வணக்கம்! நான் HelAi ✨ எதுவும் கேளுங்கள், 🎨 AI படம் உருவாக்குங்கள் அல்லது 🎙️ Voice Note அனுப்புங்கள்!",
         placeholder: "HelAi-இடம் கேளுங்கள்...", thinking: "சிந்திக்கிறது...",
-        needKey: "தயவுசெய்து ⚙️ சென்று உங்கள் API Key-ஐ சேமிக்கவும்.",
         strictLang: "Reply ONLY in pure Tamil script."
       }
     };
@@ -221,24 +217,18 @@
     let attachedFile = null, lastPhotoPart = null, mediaRecorder = null, audioChunks = [], isRecording = false, chatHistory = [];
     const savedBg = localStorage.getItem("helai_bg");
     if (savedBg) document.body.style.backgroundImage = `url('${savedBg}')`;
-    const savedKey = localStorage.getItem("helai_api_key");
-    if (savedKey) document.getElementById("api-key-input").value = savedKey;
 
-    function saveApiKey() {
-      const val = document.getElementById("api-key-input").value.trim();
-      if (!val) { alert("කරුණාකර API Key එක Paste කරන්න."); return; }
-      localStorage.setItem("helai_api_key", val);
-      alert("API Key එක සාර්ථකව සුරැකුවා! ✅");
-      closeModals();
-    }
     function newChat() {
       chatHistory = []; lastPhotoPart = null;
       const lang = document.getElementById("lang-select").value;
-      document.getElementById("chat-box").innerHTML = `<div class="msg ai" id="welcome-msg">${UI_TEXT[lang].welcome}</div>`;
+      const box = document.getElementById("chat-box");
+      const nativeAd = document.getElementById("native-ad-box");
+      box.innerHTML = `<div class="msg ai" id="welcome-msg">${UI_TEXT[lang].welcome}</div>`;
+      if (nativeAd) box.appendChild(nativeAd);
     }
     function openModal(id) { document.getElementById(id).style.display = "flex"; }
     function closeModals() { document.querySelectorAll(".modal-bg").forEach(m => m.style.display = "none"); }
-    function mockLogin(m) { document.getElementById("user-status").innerHTML = `තෝරාගත්තේ: <b>${m}</b> (Firebase සම්බන්ධ කළාම වැඩ කරයි!)`; }
+    function mockLogin(m) { document.getElementById("user-status").innerHTML = `තෝරාගත්තේ: <b>${m}</b> (ඉදිරියේදී Firebase හරහා සක්‍රිය වේ!)`; }
     function changeLanguage() {
       const lang = document.getElementById("lang-select").value;
       document.getElementById("user-input").placeholder = UI_TEXT[lang].placeholder;
@@ -272,7 +262,7 @@
       return s;
     }
     function speakText(text) {
-      if (!("speechSynthesis" in window)) { alert("මේ බ්‍රවුසර් එකේ කටහඬ පහසුකම නැහැ."); return; }
+      if (!("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
       const g = document.getElementById("voice-gender").value;
@@ -299,15 +289,15 @@
       return { div, textDiv };
     }
 
-    async function callGemini(contents, apiKey, lang, customSys = null) {
+    async function callGemini(contents, lang, customSys = null) {
       let lastError = "සම්බන්ධ වීමට නොහැකි විය.";
       const sys = customSys || `You are HelAi, a helpful AI assistant from Sri Lanka. ${UI_TEXT[lang].strictLang} When users ask for websites, videos, songs, or places, provide real clickable Markdown links like [YouTube Search](https://www.youtube.com/results?search_query=...) or official https:// URLs.`;
       for (const model of MODELS) {
         const c = new AbortController(); const t = setTimeout(() => c.abort(), 22000);
         try {
-          const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          const r = await fetch(PROXY_URL, {
             method: "POST", headers: { "Content-Type": "application/json" }, signal: c.signal,
-            body: JSON.stringify({ system_instruction: { parts: [{ text: sys }] }, contents, generationConfig: { maxOutputTokens: 1024 } })
+            body: JSON.stringify({ model, system_instruction: { parts: [{ text: sys }] }, contents })
           });
           clearTimeout(t);
           const d = await r.json();
@@ -320,9 +310,7 @@
     }
 
     async function generateImage() {
-      const input = document.getElementById("user-input");
-      const lang = document.getElementById("lang-select").value;
-      const apiKey = (localStorage.getItem("helai_api_key") || "").trim();
+      const input = document.getElementById("user-input"), lang = document.getElementById("lang-select").value;
       let userPrompt = input.value.trim();
       if (!userPrompt) {
         userPrompt = prompt("ඔබට හදන්න ඕනේ පොටෝ එක විස්තර කරන්න:");
@@ -331,14 +319,12 @@
       addMessage("🎨 " + userPrompt, "user");
       const lo = addMessage("🎨 පොටෝ එක හදමින් පවතී... (තත්පර 10–25ක් ඉන්න)", "ai");
       let enPrompt = userPrompt;
-      if (apiKey) {
-        try {
-          enPrompt = await callGemini(
-            [{ role: "user", parts: [{ text: userPrompt }] }], apiKey, lang,
-            "Translate the user's exact image description into clear, faithful English. Keep EVERY subject and detail the user asked for without adding unrelated random objects. Output ONLY the English phrase."
-          );
-        } catch {}
-      }
+      try {
+        enPrompt = await callGemini(
+          [{ role: "user", parts: [{ text: userPrompt }] }], lang,
+          "Translate the user's exact image description into clear, faithful English. Keep EVERY subject and detail the user asked for without adding unrelated random objects. Output ONLY the English phrase."
+        );
+      } catch {}
       const imgUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(enPrompt.trim())}?width=768&height=768&seed=${Math.floor(Math.random()*99999)}`;
       const img = document.createElement("img"); img.alt = userPrompt;
       img.onload = () => {
@@ -352,10 +338,10 @@
       img.src = imgUrl;
     }
 
-    async function sendPartsToAI(parts, lo, lang, apiKey, histText) {
+    async function sendPartsToAI(parts, lo, lang, histText) {
       const contents = [...chatHistory.slice(-10), { role: "user", parts }];
       try {
-        const reply = await callGemini(contents, apiKey, lang);
+        const reply = await callGemini(contents, lang);
         lo.textDiv.innerHTML = formatRichText(reply);
         if (histText) {
           chatHistory.push({ role: "user", parts: [{ text: histText }] });
@@ -368,7 +354,6 @@
     async function sendMessage() {
       const input = document.getElementById("user-input"), btn = document.getElementById("send-btn");
       const lang = document.getElementById("lang-select").value, text = input.value.trim();
-      const apiKey = (localStorage.getItem("helai_api_key") || "").trim();
       if (!text && !attachedFile) return;
       let mediaPreview = null; const parts = [];
       if (attachedFile) {
@@ -381,10 +366,9 @@
       parts.push({ text: text || "Describe this clearly." });
       addMessage(text || attachedFile.name, "user", mediaPreview);
       input.value = ""; clearAttachment();
-      if (!apiKey) { addMessage(UI_TEXT[lang].needKey, "ai"); return; }
       btn.disabled = true;
       const lo = addMessage(UI_TEXT[lang].thinking, "ai");
-      await sendPartsToAI(parts, lo, lang, apiKey, text || "[Photo]");
+      await sendPartsToAI(parts, lo, lang, text || "[Photo]");
       btn.disabled = false;
     }
 
@@ -400,12 +384,10 @@
             stream.getTracks().forEach(t => t.stop());
             const blob = new Blob(audioChunks, { type: mimeType });
             addMessage("Voice Note", "user", { type: "audio", url: URL.createObjectURL(blob) });
-            const apiKey = (localStorage.getItem("helai_api_key") || "").trim();
-            if (!apiKey) { addMessage(UI_TEXT[lang].needKey, "ai"); return; }
             const lo = addMessage(UI_TEXT[lang].thinking, "ai");
             const r = new FileReader();
             r.onload = async () => {
-              await sendPartsToAI([{ inline_data: { mime_type: mimeType, data: r.result.split(",")[1] } }, { text: "Listen carefully to this voice note and reply helpfully in the same language." }], lo, lang, apiKey, "[Voice Note]");
+              await sendPartsToAI([{ inline_data: { mime_type: mimeType, data: r.result.split(",")[1] } }, { text: "Listen carefully to this voice note and reply helpfully in the same language." }], lo, lang, "[Voice Note]");
             };
             r.readAsDataURL(blob);
           };
